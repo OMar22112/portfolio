@@ -1,10 +1,13 @@
 import { ImageResponse } from "next/og";
 
-// Home-screen / bookmark icon for iOS.
+// Home-screen icon: red OA on near-black.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
+// Edge runtime: the Node build of @vercel/og fails to load on Windows with Next 14.
+export const runtime = "edge";
 
-export default function AppleIcon() {
+export default async function AppleIcon() {
+  const disp = await fetch(new URL("./fonts/BigShouldersDisplay-900.ttf", import.meta.url)).then((r) => r.arrayBuffer());
   return new ImageResponse(
     (
       <div
@@ -14,18 +17,17 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#B9DBB0",
-          borderRadius: 40,
-          color: "#0E100F",
-          fontSize: 84,
-          letterSpacing: -5,
-          fontWeight: 800,
-          fontFamily: "sans-serif",
+          background: "#0b0b0c",
+          borderRadius: 0,
+          color: "#ff3d2e",
+          fontFamily: "Disp",
+          fontSize: 120,
+          lineHeight: 1,
         }}
       >
         OA
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Disp", data: disp, weight: 900, style: "normal" }] },
   );
 }

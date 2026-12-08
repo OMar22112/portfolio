@@ -1,82 +1,42 @@
-import type { Metadata } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono, Caveat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Big_Shoulders_Display, Martian_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
-import { CV } from "@/lib/data";
+import { profile } from "@/lib/data";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const disp = Big_Shoulders_Display({ subsets: ["latin"], variable: "--f-disp", display: "swap" });
+const body = Schibsted_Grotesk({ subsets: ["latin"], variable: "--f-body", display: "swap" });
+const mono = Martian_Mono({ subsets: ["latin"], variable: "--f-mono", display: "swap" });
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-inter-tight",
-  display: "swap",
-  weight: ["500", "600", "700", "800"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap",
-  weight: ["500", "600"],
-});
-
-const siteUrl = "https://portfolio-azure-eight-54.vercel.app";
+const title = `${profile.name}, ${profile.title}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: `${CV.name} — ${CV.title}`,
-  description: CV.about,
-  keywords: [
-    "Omar Abo-Elmaaty",
-    "Full-Stack Engineer",
-    "AI applications",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "FastAPI",
-    "AI agents",
-    "Portfolio",
-  ],
-  authors: [{ name: CV.name }],
+  metadataBase: new URL(profile.siteUrl),
+  title,
+  description: profile.intro,
+  authors: [{ name: profile.name }],
   openGraph: {
-    title: `${CV.name} — ${CV.title}`,
-    description: CV.tagline,
-    url: siteUrl,
-    siteName: `${CV.name} · Portfolio`,
+    title,
+    description: profile.intro,
+    url: profile.siteUrl,
+    siteName: profile.name,
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${CV.name} — ${CV.title}`,
-    description: CV.tagline,
-  },
+  twitter: { card: "summary_large_image", title, description: profile.intro },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0b0b0c", colorScheme: "dark" };
+
+// Hide the hero until its intro runs, only when motion is allowed. Falls back to visible after 4s.
+const preMotion = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('mo');setTimeout(function(){d.classList.remove('mo')},4000)}}catch(e){}})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} ${caveat.variable}`}
-    >
-      <body className="bg-bg font-sans text-fg antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
-        >
+    <html lang="en" className={`${disp.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preMotion }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">
           Skip to content
         </a>
         {children}

@@ -1,10 +1,13 @@
 import { ImageResponse } from "next/og";
 
-// Favicon / browser-tab logo: "OA" monogram on the sage accent.
+// Browser tab icon: red OA on near-black.
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
+// Edge runtime: the Node build of @vercel/og fails to load on Windows with Next 14.
+export const runtime = "edge";
 
-export default function Icon() {
+export default async function Icon() {
+  const disp = await fetch(new URL("./fonts/BigShouldersDisplay-900.ttf", import.meta.url)).then((r) => r.arrayBuffer());
   return new ImageResponse(
     (
       <div
@@ -14,18 +17,17 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#B9DBB0",
-          borderRadius: 7,
-          color: "#0E100F",
-          fontSize: 15,
-          fontWeight: 800,
-          letterSpacing: -1,
-          fontFamily: "sans-serif",
+          background: "#0b0b0c",
+          borderRadius: 6,
+          color: "#ff3d2e",
+          fontFamily: "Disp",
+          fontSize: 24,
+          lineHeight: 1,
         }}
       >
         OA
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Disp", data: disp, weight: 900, style: "normal" }] },
   );
 }

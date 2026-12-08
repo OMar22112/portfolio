@@ -1,53 +1,19 @@
-# Omar Abo-Elmaaty — Portfolio
+# Omar Abo-Elmaaty, Portfolio
 
-Personal portfolio site for **Omar Abo-Elmaaty**, a Full-Stack Engineer building production AI applications with React, Next.js, TypeScript, and Node/FastAPI backends.
+Personal portfolio of Omar Abo-Elmaaty, full-stack engineer.
 
-Live: **https://portfolio-azure-eight-54.vercel.app**
+Live: https://portfolio-azure-eight-54.vercel.app
 
-## Features
+## How it is built
 
-- ⚡️ **Next.js 14 (App Router)** + **TypeScript** + **Tailwind CSS**
-- 🎬 Motion-first design with **Framer Motion** (scroll reveals, staggered entrances) — fully `prefers-reduced-motion` safe
-- 🖤 Editorial dark UI: warm near-black, sage accent, real product screenshots in light "browser" frames
-- 🗂 Content lives in one place: `lib/data.ts` (mirrors the résumé); screenshots in `public/images`
-- 🤖 **Portfolio assistant** — answers questions about my work from a local CV knowledge base (no API key required)
-- ♿️ Accessible: skip links, ARIA labels, keyboard nav, SEO/OpenGraph metadata
-- 📱 Responsive from 375px up
-
-## Tech Stack
-
-| Area | Tools |
-|------|-------|
-| Framework | Next.js 14, React 18 |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
-| Animation | Framer Motion |
-| AI | Anthropic Claude (`@anthropic-ai/sdk`) |
-| Icons | Lucide |
-
-## Getting Started
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Environment Variables
-
-The AI chat assistant works **without any key** (it answers from a local CV knowledge base). To enable richer Claude-powered answers, add:
-
-```bash
-# .env.local
-ANTHROPIC_API_KEY=sk-ant-...
-```
-
-See `.env.example`.
-
-## Deployment
-
-Deployed on **Vercel**. Push to `main` → automatic production deploy. Set `ANTHROPIC_API_KEY` in the Vercel project's Environment Variables (optional).
+- Next.js 14 (App Router) and TypeScript. Dark only.
+- Fonts through `next/font/google`: Big Shoulders Display, Schibsted Grotesk, Martian Mono.
+- Plain CSS in `app/globals.css`.
+- `components/Shader.tsx`: full-page WebGL background. Each section's `data-fx` sets its mood.
+- `components/Motion.tsx`: GSAP, ScrollTrigger and Lenis. Pinned agent chapters and a horizontal wall of client sites on desktop, unpinned scroll timelines on phones.
+- All content is server-rendered and readable without JavaScript. With reduced motion the page is static and the shader shows one still frame. Without WebGL the plain dark background shows.
+- `lib/data.ts` holds every fact on the site: profile, `agents`, `clientSites`, `apps`. Screenshots live in `public/images`.
+- Share card and icons are generated in `app/opengraph-image.tsx`, `app/icon.tsx` and `app/apple-icon.tsx` (edge runtime).
 
 ## Scripts
 
@@ -57,3 +23,5 @@ Deployed on **Vercel**. Push to `main` → automatic production deploy. Set `ANT
 | `npm run build` | Production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Lint |
+
+Deployed on Vercel from `main`.

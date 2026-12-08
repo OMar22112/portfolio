@@ -1,14 +1,15 @@
 import { ImageResponse } from "next/og";
-import { CV } from "@/lib/data";
+import { profile } from "@/lib/data";
 
-// Social share card (WhatsApp, LinkedIn, iMessage, Slack, etc.).
-export const alt = `${CV.name} — ${CV.title}`;
+// Social share card: the hero in one frame. Dark, signal red surname, condensed poster type.
+export const alt = `${profile.name}, ${profile.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Edge runtime: the Node build of @vercel/og fails to load on Windows with Next 14.
+export const runtime = "edge";
 
-const SITE = "portfolio-azure-eight-54.vercel.app";
-
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const disp = await fetch(new URL("./fonts/BigShouldersDisplay-900.ttf", import.meta.url)).then((r) => r.arrayBuffer());
   return new ImageResponse(
     (
       <div
@@ -18,100 +19,24 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          fontFamily: "sans-serif",
-          backgroundColor: "#0E100F",
-          color: "#F3F4F1",
-          position: "relative",
+          padding: "56px 64px",
+          background: "radial-gradient(circle at 78% 30%, #3a1512 0%, #0b0b0c 58%)",
+          color: "#eeece6",
         }}
       >
-        {/* Monogram watermark */}
-        <div
-          style={{
-            position: "absolute",
-            right: 40,
-            bottom: -60,
-            fontSize: 420,
-            fontWeight: 800,
-            letterSpacing: -20,
-            color: "rgba(243,244,241,0.05)",
-          }}
-        >
-          {CV.initials}
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#97958e" }}>
+          <span style={{ fontFamily: "Disp", fontSize: 40, color: "#eeece6" }}>{profile.initials}</span>
+          <span>{profile.title}</span>
         </div>
-
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ display: "flex", fontSize: 26, fontWeight: 600 }}>{CV.name}</div>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 18,
-              letterSpacing: 4,
-              textTransform: "uppercase",
-              color: "#B9DBB0",
-            }}
-          >
-            {CV.title} / {CV.focus}
-          </div>
+        <div style={{ display: "flex", flexDirection: "column", fontFamily: "Disp", textTransform: "uppercase", lineHeight: 0.86 }}>
+          <span style={{ fontSize: 168, whiteSpace: "nowrap" }}>{profile.firstName}</span>
+          <span style={{ fontSize: 168, color: "#ff3d2e", whiteSpace: "nowrap" }}>{profile.lastName}</span>
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              display: "flex",
-              fontSize: 104,
-              fontWeight: 800,
-              letterSpacing: -5,
-              lineHeight: 1,
-              maxWidth: 900,
-            }}
-          >
-            {CV.headline}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              marginTop: 28,
-              maxWidth: 820,
-              fontSize: 28,
-              lineHeight: 1.4,
-              color: "#9EA6A0",
-            }}
-          >
-            {CV.tagline}
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid #262B28",
-            paddingTop: 28,
-          }}
-        >
-          <div style={{ display: "flex", gap: 10 }}>
-            {CV.roles.map((role) => (
-              <div
-                key={role}
-                style={{
-                  display: "flex",
-                  padding: "8px 16px",
-                  borderRadius: 6,
-                  border: "1px solid #3a403d",
-                  color: "#C9CEC9",
-                  fontSize: 20,
-                }}
-              >
-                {role}
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", fontSize: 22, color: "#B9DBB0" }}>{SITE}</div>
+        <div style={{ display: "flex", fontSize: 28, maxWidth: 900, lineHeight: 1.3, borderTop: "1px solid #2a2a2f", paddingTop: 18 }}>
+          {profile.intro}
         </div>
       </div>
     ),
-    { ...size }
+    { ...size, fonts: [{ name: "Disp", data: disp, weight: 900, style: "normal" }] },
   );
 }
