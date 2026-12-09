@@ -1,13 +1,13 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Home-screen icon: red OA on near-black.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
-// Edge runtime: the Node build of @vercel/og fails to load on Windows with Next 14.
-export const runtime = "edge";
 
 export default async function AppleIcon() {
-  const disp = await fetch(new URL("./fonts/BigShouldersDisplay-900.ttf", import.meta.url)).then((r) => r.arrayBuffer());
+  const disp = await readFile(join(process.cwd(), "app/fonts/BigShouldersDisplay-900.ttf"));
   return new ImageResponse(
     (
       <div

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 /** Copies the address; if the clipboard is blocked, selects the link text instead. */
 export function CopyEmail({ email, targetId }: { email: string; targetId: string }) {
   const [label, setLabel] = useState("Copy email");
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const selectText = () => {

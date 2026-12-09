@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders_Display, Martian_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Big_Shoulders, Martian_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/lib/data";
 
-const disp = Big_Shoulders_Display({ subsets: ["latin"], variable: "--f-disp", display: "swap" });
+// Google merged Big Shoulders Display into Big Shoulders; opsz 72 is the Display cut (set in globals.css).
+const disp = Big_Shoulders({ subsets: ["latin"], axes: ["opsz"], variable: "--f-disp", display: "swap", adjustFontFallback: false });
 const body = Schibsted_Grotesk({ subsets: ["latin"], variable: "--f-body", display: "swap" });
 const mono = Martian_Mono({ subsets: ["latin"], variable: "--f-mono", display: "swap" });
 
